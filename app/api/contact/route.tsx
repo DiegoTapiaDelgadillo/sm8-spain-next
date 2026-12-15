@@ -137,7 +137,8 @@ export async function POST(request: Request) {
     return json({ ok: false, message: GENERIC_ERROR }, 500);
   }
 
-  // `privacy` solo se valida; no va en los correos.
+  // Solo los campos conocidos: zod ya descarta claves de más (p. ej. un
+  // `privacy` de un cliente antiguo en caché).
   const { name, phone, phoneCountry, email, message } = parsed.data;
   const contact: ContactPayload = {
     name,

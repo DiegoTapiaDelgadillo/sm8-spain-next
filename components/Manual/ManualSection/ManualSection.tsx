@@ -16,7 +16,7 @@ export const ManualSection = () => {
           <BlurImage
             src={manual}
             sizes="(min-width: 26rem) 24rem, calc(100vw - 2rem)"
-            alt="Manual"
+            alt="Portada de la ficha técnica del andamio multidireccional SM8"
             wrapperClassName="w-full"
             className="h-auto w-full rounded-2xl "
           />
@@ -27,7 +27,7 @@ export const ManualSection = () => {
           titleClassName=" text-center"
           subtitleClassName=" text-center"
           title="Ficha técnica del andamio multidireccional SM8"
-          subtitle="Descarga la ficha técnica completa del Sistema Multidireccional SM8: componentes, capacidades de carga y configuraciones disponibles. Disponible en alquiler y en venta."
+          subtitle="Consulta la ficha técnica completa del Sistema Multidireccional SM8: componentes, capacidades de carga y configuraciones disponibles. Disponible en alquiler y en venta."
         />
       </div>
 
@@ -44,7 +44,7 @@ export const ManualSection = () => {
         >
           <MainButton
             icon={<DownloadSvg className="w-4" />}
-            text="Descargar ficha técnica"
+            text="Ver ficha técnica"
           />
         </a>
       </div>

@@ -10,6 +10,15 @@ export const TextArea = (props: TextAreaProps) => {
     <div>
       <label htmlFor={props.name} className=" text-sm text-neutral-400">
         {props.label}
+        {/* Asterisco solo visual: el campo ya lleva `aria-required`. */}
+        {props.required && (
+          <>
+            {" "}
+            <span aria-hidden="true" className=" text-yellow-400">
+              *
+            </span>
+          </>
+        )}
       </label>
       <textarea
         id={props.name}

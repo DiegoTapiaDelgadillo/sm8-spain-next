@@ -53,8 +53,7 @@ export const HomeSection = ({ id }: SectionAnchorProps) => {
           className=" hero-intro text-center text-neutral-400 mt-4 mb-8"
         >
           Sistema Multidireccional SM8 homologado, montado y desmontado por
-          personal propio cualificado. También lo vendemos y nos encargamos del
-          PMUD y las licencias.
+          personal propio cualificado. También lo vendemos y redactamos el PMUD.
         </p>
         <div
           style={{ "--intro-delay": "400ms" } as CSSProperties}

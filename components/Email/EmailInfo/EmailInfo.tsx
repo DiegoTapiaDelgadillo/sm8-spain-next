@@ -103,7 +103,7 @@ export const EmailInfo: FC<EmailInfoProps> = ({
                 </Link>
                 {countryName && ` (${countryName})`}
               </Field>
-              <Field label="Email">
+              <Field label="Correo electrónico">
                 <Link
                   href={`mailto:${email}`}
                   className="text-[#a16207]"
@@ -126,7 +126,7 @@ export const EmailInfo: FC<EmailInfoProps> = ({
                 href={replyHref}
                 className="rounded-[16px] bg-[#000000] px-8 py-2 text-sm text-[#ffffff]"
               >
-                Contactar cliente
+                Contactar con el cliente
               </Button>
             </Section>
           </Container>

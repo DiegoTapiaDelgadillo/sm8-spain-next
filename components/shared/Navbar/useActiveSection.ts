@@ -1,15 +1,17 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { sectionIdFromHref } from "./sectionId";
 
 /**
  * Scrollspy: devuelve el `id` de la sección que ocupa la franja superior-media
  * del viewport (o `null` si ninguna). Si varias coinciden, gana la primera en
- * el orden de `ids`.
+ * el orden recibido. Acepta ids (`andamios`) o enlaces (`/#andamios`, `#andamios`).
+ * Fuera de la landing no encuentra las secciones y devuelve siempre `null`.
  */
-export const useActiveSection = (ids: string[]) => {
+export const useActiveSection = (hrefs: string[]) => {
   const [activeId, setActiveId] = useState<string | null>(null);
-  const key = ids.join("|");
+  const key = hrefs.map(sectionIdFromHref).join("|");
 
   useEffect(() => {
     const sectionIds = key ? key.split("|") : [];

@@ -4,6 +4,7 @@ import { BurgerButton } from "../Buttons/BurgerButton/BurgerButton";
 import { MainButton } from "../Buttons/MainButton/MainButton";
 import { NavbarLinks } from "./NavbarLinks/NavbarLinks";
 import { useActiveSection } from "./useActiveSection";
+import { sectionIdFromHref } from "./sectionId";
 import Image from "next/image";
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import { LinkPropsArray } from "@/types/shared/links/links";
@@ -15,6 +16,10 @@ const LG_QUERY = "(min-width: 64rem)";
 
 const FOCUSABLE =
   'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
+/** Anclas fijas de la navbar: con `/` delante para que funcionen desde cualquier ruta. */
+const HOME_HREF = "/#inicio";
+const CONTACT_HREF = "/#contacto";
 
 /** Transición común del menú: corta, sin rebote, desactivada con reduced motion. */
 const menuTransition =
@@ -29,9 +34,7 @@ export const Navbar = ({ links }: LinkPropsArray) => {
     null,
   );
 
-  const activeId = useActiveSection(
-    links.map((link) => link.href.replace(/^#/, "")),
-  );
+  const activeId = useActiveSection(links.map((link) => link.href));
 
   const lockScroll = useCallback(() => {
     if (savedScroll.current) return;
@@ -65,11 +68,13 @@ export const Navbar = ({ links }: LinkPropsArray) => {
    * - mueve el foco a la sección de destino con `preventScroll`, para que el
    *   scroll suave del ancla no se cancele y el foco no se quede en <body>
    *   cuando el overlay pasa a `inert`.
+   * Fuera de la landing la sección no existe: no se enfoca nada y el `<a href="/#id">` navega
+   * a `/` (documento nuevo; `SmoothScroll` recoloca el salto al ancla al cargar).
    */
   const navigateTo = (href: string) => () => {
     unlockScroll();
     setIsOpen(false);
-    const target = document.getElementById(href.replace(/^#/, ""));
+    const target = document.getElementById(sectionIdFromHref(href));
     if (!target) return;
     if (target.tabIndex < 0 && !target.hasAttribute("tabindex")) {
       // Enfocable solo por script y sin anillo: la sección no es un control.
@@ -142,8 +147,8 @@ export const Navbar = ({ links }: LinkPropsArray) => {
           y por encima del overlay (z-10) para que la X siga visible y clicable. */}
       <div className=" relative z-10 flex w-full items-center justify-between border-b border-b-neutral-800/70 bg-black/50 px-4 py-3 backdrop-blur-xl md:px-8 lg:rounded-full lg:border lg:border-neutral-800/70 lg:px-6">
         <a
-          href="#inicio"
-          onClick={navigateTo("#inicio")}
+          href={HOME_HREF}
+          onClick={navigateTo(HOME_HREF)}
           className=" rounded-sm focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-400"
         >
           <Image
@@ -161,7 +166,7 @@ export const Navbar = ({ links }: LinkPropsArray) => {
                 <NavbarLinks
                   href={link.href}
                   text={link.text}
-                  isActive={activeId === link.href.slice(1)}
+                  isActive={activeId === sectionIdFromHref(link.href)}
                   onClick={navigateTo(link.href)}
                 />
               </li>
@@ -173,8 +178,8 @@ export const Navbar = ({ links }: LinkPropsArray) => {
           ></div>
           <MainButton
             text="Contactar"
-            href="#contacto"
-            onClick={navigateTo("#contacto")}
+            href={CONTACT_HREF}
+            onClick={navigateTo(CONTACT_HREF)}
           />
         </div>
         <div className=" lg:hidden">
@@ -211,7 +216,7 @@ export const Navbar = ({ links }: LinkPropsArray) => {
               <NavbarLinks
                 href={link.href}
                 text={link.text}
-                isActive={activeId === link.href.slice(1)}
+                isActive={activeId === sectionIdFromHref(link.href)}
                 onClick={navigateTo(link.href)}
               />
             </li>
@@ -227,8 +232,8 @@ export const Navbar = ({ links }: LinkPropsArray) => {
         >
           <MainButton
             text="Contactar"
-            href="#contacto"
-            onClick={navigateTo("#contacto")}
+            href={CONTACT_HREF}
+            onClick={navigateTo(CONTACT_HREF)}
           />
         </div>
       </div>
