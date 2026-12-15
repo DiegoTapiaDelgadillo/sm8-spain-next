@@ -9,8 +9,11 @@ const POINTER_QUERY = "(pointer: fine)";
 const REDUCED_QUERY = "(prefers-reduced-motion: reduce)";
 
 /**
- * Enlace a un ancla de esta misma página (`#id`), o `null`. Respeta clics con modificadores,
- * botón central, `target` y descargas: esos siguen su comportamiento nativo.
+ * Enlace a un ancla de esta misma página (`#id` o `/#id` estando en `/`), o `null`. Respeta clics
+ * con modificadores, botón central, `target` y descargas: esos siguen su comportamiento nativo.
+ * Un enlace sin query (`/#contacto`) cuenta como misma página aunque la URL actual la tenga
+ * (`/?utm_source=…`); en ese caso `reload` es `true`, porque el navegador cargaría el documento
+ * de nuevo en vez de saltar al ancla.
  */
 const samePageHash = (event: MouseEvent) => {
   if (event.defaultPrevented || event.button !== 0) return null;
@@ -22,10 +25,9 @@ const samePageHash = (event: MouseEvent) => {
   if (link.target && link.target !== "_self") return null;
   const url = new URL(link.href);
   const here = window.location;
-  if (url.origin !== here.origin || url.pathname !== here.pathname || url.search !== here.search) {
-    return null;
-  }
-  return url.hash;
+  if (url.origin !== here.origin || url.pathname !== here.pathname) return null;
+  if (url.search && url.search !== here.search) return null;
+  return { hash: url.hash, reload: url.search !== here.search };
 };
 
 /** Destino de un hash: `#` o `#top` = arriba del todo; si no existe, `null`. */
@@ -92,7 +94,7 @@ const alignInitialHash = (getLenis: () => Lenis | null) => {
  * Si cambia cualquiera de las dos preferencias, se crea o se destruye. En táctil y con
  * movimiento reducido el scroll es nativo.
  *
- * Anclas: los clics a `#…` de esta página se hacen con `lenis.scrollTo(elemento)`, que resta el
+ * Anclas: los clics a `#…` o `/#…` de esta página se hacen con `lenis.scrollTo(elemento)`, que resta el
  * `scroll-margin-top` del destino (el `scroll-mt-20 lg:scroll-mt-28` de `Section`), y la URL se
  * actualiza con `history.pushState` como haría el navegador. No se usa la opción `anchors` de
  * Lenis porque no cancela el salto nativo (habría un frame en el destino y vuelta atrás).
@@ -104,12 +106,24 @@ export const SmoothScroll = () => {
     let lenis: Lenis | null = null;
 
     const onClick = (event: MouseEvent) => {
-      if (!lenis) return;
-      const hash = samePageHash(event);
-      if (hash === null) return;
+      const link = samePageHash(event);
+      if (link === null) return;
+      // Sin Lenis (táctil, movimiento reducido) el salto nativo ya es suave por CSS; solo se
+      // intercepta si el navegador recargaría la página (`/#id` desde `/?query`).
+      if (!lenis && !link.reload) return;
+      const { hash } = link;
       const target = hashTarget(hash);
       if (target === null) return;
       event.preventDefault();
+      if (!lenis) {
+        // `scroll-behavior` de `html` decide si es suave (no lo es con movimiento reducido).
+        if (target === 0) window.scrollTo({ top: 0 });
+        else target.scrollIntoView({ block: "start" });
+        if (window.location.hash !== hash) {
+          window.history.pushState(window.history.state, "", hash || "#");
+        }
+        return;
+      }
       // Si el menú estaba abierto, Lenis está parado: se reanuda antes de desplazar
       // (el menú se cierra en este mismo clic; ver `Navbar`).
       lenis.start();
@@ -128,12 +142,10 @@ export const SmoothScroll = () => {
       if (lenis) return;
       lenis = new Lenis({ autoRaf: true, lerp: 0.1 });
       setLenis(lenis);
-      document.addEventListener("click", onClick);
     };
 
     const destroy = () => {
       if (!lenis) return;
-      document.removeEventListener("click", onClick);
       lenis.destroy();
       lenis = null;
       setLenis(null);
@@ -145,12 +157,14 @@ export const SmoothScroll = () => {
     };
 
     sync();
+    document.addEventListener("click", onClick);
     pointer.addEventListener("change", sync);
     reduced.addEventListener("change", sync);
     const cancelAlign = alignInitialHash(() => lenis);
     return () => {
       pointer.removeEventListener("change", sync);
       reduced.removeEventListener("change", sync);
+      document.removeEventListener("click", onClick);
       cancelAlign();
       destroy();
     };

@@ -1,8 +1,11 @@
 import Image from "next/image";
+import Link from "next/link";
 import { Enlance } from "../Enlace/Enlace";
+import { enlaceClasses } from "../Enlace/enlaceClasses";
 import { CurrentYear } from "../CurrentYear/CurrentYear";
 import type { LinkPropsArray } from "@/types/shared/links/links";
 import { BUSINESS } from "@/lib/business";
+import { LEGAL_PAGES } from "@/lib/legal/routes";
 import logo from "@/public/img/logo.webp";
 
 export const Footer = ({ links }: LinkPropsArray) => {
@@ -69,10 +72,23 @@ export const Footer = ({ links }: LinkPropsArray) => {
           />
         </div>
       </div>
-      <div className=" border-t border-t-neutral-900 pt-4 px-4 lg:px-30 flex justify-start">
-        <p className=" text-neutral-400 text-xs mb-4">
+      {/* Franja inferior: copyright y enlaces legales. Apilados en móvil, en fila desde `sm`. */}
+      <div className=" border-t border-t-neutral-900 py-4 px-4 lg:px-30 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <p className=" text-neutral-400 text-xs">
           © <CurrentYear /> SM8. Todos los derechos reservados.
         </p>
+        <nav aria-label="Textos legales">
+          <ul className=" flex flex-wrap gap-x-5 gap-y-2">
+            {Object.values(LEGAL_PAGES).map((page) => (
+              <li key={page.href}>
+                {/* `next/link`: navegación entre páginas sin recarga. */}
+                <Link href={page.href} className={`${enlaceClasses} text-xs`}>
+                  {page.name}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
     </footer>
   );

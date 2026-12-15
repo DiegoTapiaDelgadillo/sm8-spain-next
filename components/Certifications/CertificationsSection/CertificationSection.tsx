@@ -14,24 +14,24 @@ export const CertificationsSection = ({ id }: SectionAnchorProps) => {
   const items = [
     {
       title: "Normativa UNE-EN 12811",
-      description: "Requisitos de diseño y cálculo de andamios de trabajo",
+      description: "Requisitos de diseño y cálculo de andamios de trabajo.",
       icon: <ShieldSvg className=" w-12 stroke-yellow-500" />,
     },
     {
       title: "RD 2177/2004",
-      description: "Trabajos temporales en altura con andamios",
+      description: "Trabajos temporales en altura con andamios.",
       icon: <CheckCircleSvg className=" w-12 stroke-yellow-500" />,
     },
     {
       title: "Equipo con EPI certificado",
       description:
-        "Cumplimiento de la Ley 31/1995 de Prevención de Riesgos Laborales",
+        "Cumplimiento de la Ley 31/1995 de Prevención de Riesgos Laborales.",
       icon: <PlusCircleSvg className=" w-12 stroke-yellow-500" />,
     },
     {
-      title: "PMUD y licencias",
+      title: "PMUD",
       description:
-        "Redactamos el plan de montaje, utilización y desmontaje y gestionamos las licencias necesarias.",
+        "Redactamos el plan de montaje, utilización y desmontaje (PMUD).",
       icon: <DocumentTextSvg className=" w-12 stroke-yellow-500" />,
     },
   ];
@@ -66,7 +66,7 @@ export const CertificationsSection = ({ id }: SectionAnchorProps) => {
             src={lona}
             fill
             sizes="(min-width: 64rem) calc(50vw - 7.5rem), calc(100vw - 2rem)"
-            alt="obra"
+            alt="Edificio de viviendas cubierto con andamio y malla de protección verde"
             wrapperClassName="rounded-xl"
             className="object-cover"
           />

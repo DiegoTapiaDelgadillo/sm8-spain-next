@@ -46,3 +46,6 @@ next-env.d.ts
 
 # Originales de imágenes sin comprimir (fuente de scripts/optimize-images.mjs)
 /assets-src/
+
+# PDF de los textos legales de la gestoría (fuente del spec 07; Diego guarda los originales)
+/docs/textos_legales/
