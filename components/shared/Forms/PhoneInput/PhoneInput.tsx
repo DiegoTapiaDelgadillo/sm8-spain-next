@@ -37,6 +37,15 @@ export const PhoneInput = ({
     <div>
       <label htmlFor={name} className=" text-sm text-neutral-400">
         {label}
+        {/* Asterisco solo visual: el campo ya lleva `aria-required`. */}
+        {required && (
+          <>
+            {" "}
+            <span aria-hidden="true" className=" text-yellow-400">
+              *
+            </span>
+          </>
+        )}
       </label>
       <div className=" mt-1 flex gap-2">
         {/* Estrecho en móvil (cabe la fila a 320 px): el prefijo va delante para que siempre se vea. */}

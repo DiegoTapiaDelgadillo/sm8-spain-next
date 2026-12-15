@@ -33,7 +33,7 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: "zonas",
     question: "¿En qué zonas trabajáis?",
-    answer: " En toda la Comunidad de Madrid y en las provincias limítrofes.",
+    answer: "En toda la Comunidad de Madrid y en las provincias limítrofes.",
   },
   {
     id: "comunidades",
@@ -43,11 +43,11 @@ export const FAQ_ITEMS: readonly FaqItem[] = [
   {
     id: "permisos",
     question: "¿Os encargáis de los permisos del ayuntamiento?",
-    answer: `No. La tramitación de licencias y permisos corre a cargo del cliente o de su empresa constructora. Si los necesitas, te facilitamos la información técnica del andamio.`,
+    answer: `No. La tramitación de licencias y permisos corre a cargo del cliente o de su empresa constructora. Nosotros redactamos el PMUD y te facilitamos la información técnica del andamio.`,
   },
   {
     id: "ventas",
     question: "¿Vendéis andamios o solo los alquiláis?",
-    answer: `Las dos cosas. Además del alquiler con montaje, vendemos los componentes del Sistema Multidireccional SM8. Solicita la ficha técnica o pídenos presupuesto.`,
+    answer: `Las dos cosas. Además del alquiler con montaje, vendemos los componentes del Sistema Multidireccional SM8. Consulta la ficha técnica o pídenos presupuesto.`,
   },
 ];

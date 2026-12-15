@@ -130,28 +130,24 @@ const restSchema = z.object({
   message: requiredText("Escribe tu mensaje.")
     .min(10, "El mensaje debe tener al menos 10 caracteres.")
     .max(MAX_LENGTHS.message, "El mensaje no puede pasar de 2000 caracteres."),
-  privacy: z.literal(true, {
-    error: "Debes aceptar la política de privacidad.",
-  }),
 });
 
-/** Campos en orden: name, phone, phoneCountry, email, message, privacy. */
+/**
+ * Campos en orden: name, phone, phoneCountry, email, message. Sin casilla de
+ * privacidad (spec 07: la cláusula informativa se muestra junto al botón).
+ */
 export const contactSchema = z
   .object({ name: nameField })
   .and(phoneSchema)
   .and(restSchema);
 
 /** Lo que rellena el formulario (antes de recortar y normalizar). */
-export type ContactFormValues = Omit<
-  z.input<typeof contactSchema>,
-  "privacy"
-> & {
-  privacy: boolean;
-};
-/** Datos ya validados: `phone` en E.164 y `phoneCountry` real del número. */
-export type ContactSchemaOutput = z.output<typeof contactSchema>;
-/** Datos del contacto para los correos (sin la casilla de privacidad). */
-export type ContactPayload = Omit<ContactSchemaOutput, "privacy">;
+export type ContactFormValues = z.input<typeof contactSchema>;
+/**
+ * Datos ya validados para los correos: `phone` en E.164 y `phoneCountry` real
+ * del número.
+ */
+export type ContactPayload = z.output<typeof contactSchema>;
 /** Errores por campo, tal como los devuelve `POST /api/contact`. */
 export type ContactFieldErrors = Partial<
   Record<keyof ContactFormValues, string[]>

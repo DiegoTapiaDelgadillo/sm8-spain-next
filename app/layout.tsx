@@ -55,12 +55,14 @@ const dm_sans = Mona_Sans({
   variable: "--font-body",
 });
 
+// `/#id` (no `#id`): funcionan también desde las páginas legales. En la landing,
+// `SmoothScroll` los trata como anclas de la misma página (scroll suave, sin recarga).
 const links = [
-  { href: "#inicio", text: "Inicio" },
-  { href: "#andamios", text: "Andamios" },
-  { href: "#proyectos", text: "Proyectos" },
-  { href: "#certificaciones", text: "Certificaciones" },
-  { href: "#contacto", text: "Contacto" },
+  { href: "/#inicio", text: "Inicio" },
+  { href: "/#andamios", text: "Andamios" },
+  { href: "/#proyectos", text: "Proyectos" },
+  { href: "/#certificaciones", text: "Certificaciones" },
+  { href: "/#contacto", text: "Contacto" },
 ];
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

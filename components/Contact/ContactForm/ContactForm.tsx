@@ -25,10 +25,7 @@ import * as z from "zod";
 import { useRef, useState } from "react";
 
 type FieldName = keyof ContactFormValues;
-type TextFieldName = Exclude<
-  FieldName,
-  "privacy" | "message" | "phone" | "phoneCountry"
->;
+type TextFieldName = Exclude<FieldName, "message" | "phone" | "phoneCountry">;
 type FormErrors = Partial<Record<FieldName, string>>;
 
 const INITIAL_VALUES: ContactFormValues = {
@@ -37,7 +34,6 @@ const INITIAL_VALUES: ContactFormValues = {
   phoneCountry: DEFAULT_COUNTRY,
   email: "",
   message: "",
-  privacy: false,
 };
 
 /** Orden visual de los campos: el foco va al primero con error. */
@@ -47,7 +43,6 @@ const FIELD_ORDER: FieldName[] = [
   "phoneCountry",
   "email",
   "message",
-  "privacy",
 ];
 
 /** `id` del control que recibe el foco cuando el campo tiene error. */
@@ -68,7 +63,7 @@ interface TextFieldConfig {
 const NAME_FIELD: TextFieldConfig = {
   name: "name",
   label: "Nombre completo",
-  placeholder: "Ej: Juan Pérez García",
+  placeholder: "Ej.: Juan Pérez García",
   type: "text",
   autoComplete: "name",
   filter: filterNameInput,
@@ -77,7 +72,7 @@ const NAME_FIELD: TextFieldConfig = {
 const EMAIL_FIELD: TextFieldConfig = {
   name: "email",
   label: "Correo electrónico",
-  placeholder: "Ej: juan.perez@ejemplo.com",
+  placeholder: "Ej.: juan.perez@ejemplo.com",
   type: "email",
   autoComplete: "email",
 };
@@ -248,13 +243,16 @@ export const ContactForm = () => {
           Cuéntanos en qué podemos ayudarte
         </p>
       </div>
-      <Form
-        onSubmit={handleSubmit}
-        privacyChecked={values.privacy}
-        onPrivacyChange={(checked) => updateField("privacy", checked)}
-        privacyError={errors.privacy}
-        isSubmitting={isSubmitting}
-      >
+      <Form onSubmit={handleSubmit} isSubmitting={isSubmitting}>
+        {/* Leyenda de obligatorios (spec 07). El `*` es visual (también `aria-hidden` en las
+            etiquetas): los lectores de pantalla leen "Campos obligatorios" y cada campo ya
+            se anuncia como obligatorio por `aria-required`. */}
+        <p className=" text-xs text-neutral-400">
+          <span aria-hidden="true" className=" text-yellow-400">
+            *
+          </span>{" "}
+          Campos obligatorios
+        </p>
         {renderTextField(NAME_FIELD)}
         <PhoneInput
           label="Teléfono"
