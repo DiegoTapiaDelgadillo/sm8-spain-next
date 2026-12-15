@@ -48,7 +48,9 @@ export const EmailContact: FC<EmailContactProps> = ({ name }) => {
             <Img
               src={banner}
               width={600}
-              height={300}
+              // Proporción real de `lona.jpg` (768 × 255): 600 × 199. Outlook de escritorio
+              // respeta el atributo `height` e ignora `h-auto`, así que debe coincidir.
+              height={199}
               alt="Montadores de SM8 colocando una lona en un andamio"
               className="block h-auto w-full"
             />
