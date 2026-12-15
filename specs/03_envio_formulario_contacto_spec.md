@@ -186,7 +186,7 @@ Que el formulario de contacto envíe dos correos con Resend: un acuse de recibo 
 - **Fase 2**
   - Colores de las plantillas en hex explícito y `pixelBasedPreset` (px en vez de rem); bordes, subrayado y fuente (Helvetica/Arial) en `style` porque Tailwind genera `border-inline`/`text-decoration-line`, que Outlook no entiende.
   - Enlaces en `#a16207` (yellow-700) en vez de yellow-600, por contraste AA sobre blanco.
-  - Lona recortada a 2:1 en lugar de `object-cover` y en **JPG** (`lona.jpg`, 768×384, 85 KB; el PNG pesaba 368 KB). El logo sigue en PNG por la transparencia. Decidido por Diego.
+  - Lona recortada a 2:1 en lugar de `object-cover` y en **JPG** (`lona.jpg`, 768×384, 85 KB; el PNG pesaba 368 KB). **Actualizado en el spec 07:** Diego la recortó a 768×255 (88 KB) y el `Img` pasa a 600×199. El logo sigue en PNG por la transparencia. Decidido por Diego.
   - `EmailContact` pasa de 384 a **600 px** de ancho (estándar de correo). Decidido por Diego.
   - Enlaces en yellow-700 confirmados por Diego.
 - **Fase 3**
